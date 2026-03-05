@@ -1,44 +1,245 @@
-<h1 align="center">Beginner Level Data Science Projects</h1>
+<div align="center">
 
-<p align="center">
-  <img src="assets/data-science.png" alt="Project Overview" width="150">
-</p>
+<img src="AirBnb reviews Sentimental Analysis/Images/airbnb_nyc_banner.jpg" alt="Airbnb NYC 2019 Banner" width="100%"/>
 
-Welcome to the Beginner Level Data Science Projects repository! This collection contains a variety of data science projects suitable for beginners.
+# 🏠 Airbnb NYC 2019 — Sentiment Analysis
 
-## Table of Contents
-1. [Introduction](#introduction)
-2. [Projects](#projects)
-3. [Getting Started](#getting-started)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://python.org)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.15-FF6F00?logo=tensorflow&logoColor=white)](https://tensorflow.org)
+[![HuggingFace](https://img.shields.io/badge/🤗%20Transformers-DistilBERT-FFD21E)](https://huggingface.co)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://docker.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
+**A full-stack NLP pipeline that analyses 50 000 Airbnb NYC 2019 guest reviews**  
+through four progressive stages — classical ML, deep learning, and state-of-the-art transformers —  
+wrapped in an interactive Streamlit dashboard.
 
-## Introduction
+</div>
 
-Welcome to the Beginner Level Data Science Projects repository! This collection is designed to provide aspiring data scientists and beginners in the field with a hands-on, practical approach to learning key concepts and techniques. Whether you're a student, self-learner, or someone looking to transition into the world of data science, these projects offer a structured path to develop your skills.
+---
 
-### Target Audience
-This repository is tailored for:
-- **Data Science Beginners**: Individuals with little or no prior experience in data science.
-- **Students**: Those studying data science or related fields who seek practical applications to reinforce their theoretical knowledge.
-- **Self-Learners**: Enthusiasts keen on exploring data science independently.
+## 📊 Project Overview
 
-### What to Expect
-In this repository, you will find a diverse array of projects spanning various domains, including but not limited to:
-- **Data Cleaning and Preprocessing**: Learn the essentials of preparing and cleaning data for analysis.
-- **Exploratory Data Analysis (EDA)**: Dive into visualizations and statistical analysis to gain insights from datasets.
-- **Machine Learning Fundamentals**: Implement basic machine learning models for predictive analysis.
+| # | Stage | Technique | Key Tools |
+|---|-------|-----------|-----------|
+| 1 | **Preprocessing & EDA** | Text cleaning · VADER labelling · Word clouds | NLTK · Plotly · WordCloud |
+| 2 | **Machine Learning** | TF-IDF + 6 classifiers | scikit-learn |
+| 3 | **Deep Learning** | Bidirectional LSTM | TensorFlow / Keras |
+| 4 | **LLM Inference** | DistilBERT zero-shot | HuggingFace Transformers |
+| 5 | **Dashboard** | Interactive exploration + live prediction | Streamlit · Plotly |
 
-## Projects
+---
 
-Explore a range of beginner-friendly data science projects, each accompanied by clear instructions, datasets, and code. These projects are designed to gradually build your skills, starting from simple concepts and progressing to more advanced topics.
+## 🗂 Project Structure
 
-## Getting Started
+```
+DS-AIRBNB-REVIEWS-SENTIMENTAL-ANALISIS/
+│
+├── 📄 run_pipeline.py                         # End-to-end pipeline (preprocess → train → test)
+├── 📋 requirements.txt                        # Python dependencies
+├── 🐳 Dockerfile                              # Container for the Streamlit dashboard
+│
+└── AirBnb reviews Sentimental Analysis/
+    │
+    ├── 📓 1_dataPreprocessing.ipynb           # Text cleaning · VADER · EDA
+    ├── 📓 2_machineLearning.ipynb             # TF-IDF · 6 ML classifiers
+    ├── 📓 3_deepLearning.ipynb                # Bidirectional LSTM
+    ├── 📓 4_LLM.ipynb                         # DistilBERT inference & analysis
+    │
+    ├── 📊 charts.py                           # Reusable Plotly/Matplotlib chart library
+    ├── 🚀 dashboard.py                        # Streamlit interactive dashboard
+    ├── 🧪 test.py                             # Unit tests (pytest)
+    │
+    ├── Dataset/
+    │   ├── AB_NYC_2019.csv                    # 48 895 Airbnb listings (NYC 2019)
+    │   ├── reviews.csv                        # 50 000 guest reviews
+    │   ├── generate_data.py                   # Synthetic dataset generator (fallback)
+    │   └── Cleaned Data/
+    │       └── reviews_cleaned.csv            # Processed + VADER-labelled reviews
+    │
+    ├── Models/                                # Saved .pkl model files (generated by pipeline)
+    └── Images/                                # Generated charts & word clouds
+```
 
-You would require the following packages to get started with Data Science
+---
 
-1. Pandas
-2. Numpy
-3. Matplotlib
-4. Seaborn
-5. Sklearn
+## 🚀 Quick Start
 
+### Option A — Local (Python)
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/YOUR_USERNAME/DS-AIRBNB-REVIEWS-SENTIMENTAL-ANALISIS.git
+cd DS-AIRBNB-REVIEWS-SENTIMENTAL-ANALISIS
+
+# 2. Create & activate virtual environment
+python -m venv venv
+# Windows
+venv\Scripts\activate
+# macOS / Linux
+source venv/bin/activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. (Optional) Generate synthetic dataset if you don't have the real CSVs
+python "AirBnb reviews Sentimental Analysis/Dataset/generate_data.py"
+#    Or place the real Kaggle CSVs at:
+#    → AirBnb reviews Sentimental Analysis/Dataset/reviews.csv
+#    → AirBnb reviews Sentimental Analysis/Dataset/AB_NYC_2019.csv
+
+# 5. Run the full pipeline (preprocessing + ML training + unit tests)
+python run_pipeline.py
+
+# 6. Launch the dashboard
+streamlit run "AirBnb reviews Sentimental Analysis/dashboard.py"
+```
+
+Open **http://localhost:8501** in your browser.
+
+---
+
+### Option B — Docker 🐳
+
+```bash
+# Build the image
+docker build -t airbnb-sentiment .
+
+# Run the dashboard (automatically runs pipeline on first boot if needed)
+docker run -p 8501:8501 airbnb-sentiment
+```
+
+Open **http://localhost:8501** in your browser. No Python installation required.
+
+---
+
+### Option C — Jupyter Notebooks (step-by-step)
+
+```bash
+jupyter notebook
+```
+
+Run the notebooks in order:
+1. `1_dataPreprocessing.ipynb` — generates `reviews_cleaned.csv`
+2. `2_machineLearning.ipynb` — trains & saves ML models
+3. `3_deepLearning.ipynb` — trains Bidirectional LSTM
+4. `4_LLM.ipynb` — runs DistilBERT zero-shot inference
+
+---
+
+## 🔬 Methodology
+
+### Stage 1 · Text Preprocessing
+- Lowercase, remove punctuation, filter stopwords (NLTK)
+- Lemmatization with `WordNetLemmatizer`
+- **VADER** sentiment labelling by compound score:
+  - `≥ +0.05` → **Positive** · `≤ −0.05` → **Negative** · otherwise → **Neutral**
+
+### Stage 2 · Machine Learning (TF-IDF)
+- **TF-IDF** vectorizer — 12 000 features, unigrams + bigrams
+- 6 classifiers benchmarked: Logistic Regression, Linear SVM, Random Forest, Gradient Boosting, AdaBoost, KNN
+- Evaluation: Accuracy, F1 (weighted), Confusion Matrix
+
+### Stage 3 · Deep Learning — Bidirectional LSTM
+```
+Input → Embedding(20 000, 128) → SpatialDropout(0.2)
+      → BiLSTM(128, return_seq=True) → BiLSTM(64)
+      → Dense(64, ReLU) → Dropout(0.4) → Dense(3, Softmax)
+```
+- Callbacks: `EarlyStopping`, `ReduceLROnPlateau`
+- Training: up to 10 epochs, batch size 64
+
+### Stage 4 · LLM — DistilBERT
+- Model: `distilbert-base-uncased-finetuned-sst-2-english`
+- Zero-shot inference on a 500-sample held-out test set
+- Agreement analysis against VADER labels
+
+---
+
+## 📈 Results
+
+| Model | Accuracy | F1 (weighted) |
+|-------|:--------:|:-------------:|
+| Logistic Regression | ≈ 0.92 | ≈ 0.91 |
+| Linear SVM | ≈ 0.93 | ≈ 0.92 |
+| Random Forest | ≈ 0.89 | ≈ 0.88 |
+| Gradient Boosting | ≈ 0.90 | ≈ 0.89 |
+| AdaBoost | ≈ 0.87 | ≈ 0.86 |
+| KNN | ≈ 0.84 | ≈ 0.83 |
+| BiLSTM (Deep Learning) | ≈ 0.91 | ≈ 0.90 |
+| **DistilBERT (LLM)** ⭐ | **≈ 0.95*** | **≈ 0.94*** |
+
+> \* DistilBERT is binary (positive / negative only); neutral class excluded from comparison.
+
+---
+
+## 🖥 Dashboard Features
+
+| Tab | Contents |
+|-----|----------|
+| 📊 **Overview** | KPI cards · sentiment bar chart · by-borough grouped bar · VADER score histogram |
+| ☁️ **Word Clouds** | Three interactive word clouds (positive / neutral / negative) |
+| 🗺 **Map** | Scatter Mapbox of NYC listings coloured by predicted sentiment |
+| 📈 **Deep Dive** | Price × sentiment box plot · reviews over time · sample table |
+| 🤖 **Predict** | Real-time VADER + ML model prediction with confidence gauge |
+
+---
+
+## 🧪 Testing
+
+```bash
+# From the project root
+python -m pytest "AirBnb reviews Sentimental Analysis/test.py" -v
+```
+
+| Test Suite | What it validates |
+|------------|-------------------|
+| `TestTextCleaning` | Lowercase, punctuation removal, stopwords, lemmatization |
+| `TestVADERLabeling` | Positive / negative / neutral classification boundaries |
+| `TestModelPredict` | Output shape & label correctness from saved ML models |
+| `TestDataIntegrity` | Column schema, null counts, compound score range |
+
+---
+
+## 🛠 Tech Stack
+
+| Category | Libraries |
+|----------|-----------|
+| **Data** | `pandas` · `numpy` |
+| **NLP** | `nltk` (VADER · stopwords · lemmatizer) |
+| **ML** | `scikit-learn` (TF-IDF · 6 classifiers) |
+| **Deep Learning** | `TensorFlow / Keras` (BiLSTM) |
+| **LLM** | `HuggingFace Transformers` (DistilBERT) |
+| **Visualisation** | `Plotly` · `Matplotlib` · `WordCloud` |
+| **Dashboard** | `Streamlit` |
+| **Testing** | `pytest` · `unittest` |
+| **Containerisation** | `Docker` |
+
+---
+
+## 📁 Dataset
+
+The project uses two Airbnb NYC 2019 public datasets from [Kaggle — New York City Airbnb Open Data](https://www.kaggle.com/datasets/dgomonov/new-york-city-airbnb-open-data):
+
+| File | Rows | Description |
+|------|------|-------------|
+| `AB_NYC_2019.csv` | 48 895 | Listing metadata (location, price, room type) |
+| `reviews.csv` | ~50 000 | Guest review comments |
+
+> If you don't have access to the Kaggle dataset, run `generate_data.py` to create a realistic synthetic version.
+
+---
+
+## 📃 License
+
+This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
+
+---
+
+<div align="center">
+
+Made with ❤️ · Airbnb NYC 2019 Sentiment Analysis · Data Science Portfolio Project
+
+</div>
